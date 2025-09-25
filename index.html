@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture Diagram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .component {
+            border: 1px solid #cbd5e1; /* slate-300 */
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+        }
+        .component:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transform: translateY(-2px);
+        }
+        .component-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #1e293b; /* slate-800 */
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .component-body {
+            color: #475569; /* slate-600 */
+            font-size: 0.875rem;
+        }
+        .arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; /* Allows clicking through the overlay */
+        }
+        .arrow-label {
+            position: absolute;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            z-index: 11;
+            transform: translate(-50%, -50%);
+            border: 1px solid #e2e8f0; /* slate-200 */
+        }
+        .zone {
+            border: 2px dashed #94a3b8; /* slate-400 */
+            border-radius: 1rem;
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+            position: relative;
+        }
+        .zone-title {
+            position: absolute;
+            top: -0.75rem;
+            left: 1.5rem;
+            background-color: #f8fafc; /* slate-50 */
+            padding: 0 0.5rem;
+            color: #475569; /* slate-600 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <div class="max-w-7xl mx-auto overflow-x-auto">
+        <h1 class="text-3xl font-bold text-center text-slate-800 mb-4">System Architecture</h1>
+        <p class="text-center text-slate-600 mb-16 max-w-2xl mx-auto">Visual representation of the data flow from Raspberry Pi capture to the cloud-hosted frontend with Gemini AI features.</p>
+
+        <div class="relative">
+            <div id="architecture-container" class="relative grid grid-cols-1 lg:grid-cols-4 gap-x-12 gap-y-28 lg:gap-y-16 items-start min-w-[1024px]">
+                <!-- Zone 1: Edge Device -->
+                <div class="zone">
+                    <h2 class="zone-title">Edge Device</h2>
+                    <div id="pi-device" class="component flex flex-col gap-4">
+                        <div class="component-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-600"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/><path d="M12 12v.01"/><path d="M7 7h.01"/><path d="M17 7h.01"/><path d="M7 17h.01"/><path d="M17 17h.01"/></svg>
+                            Raspberry Pi
+                        </div>
+                        <div class="component-body space-y-3">
+                            <div id="pi-script" class="bg-slate-100 p-3 rounded-lg border border-slate-200">
+                                <h3 class="font-semibold text-slate-700">Pi Camera Script</h3>
+                                <p>Captures photos/videos</p>
+                            </div>
+                             <div id="huggingface-local" class="bg-slate-100 p-3 rounded-lg border border-slate-200">
+                                <h3 class="font-semibold text-slate-700">Hugging Face</h3>
+                                <p>Local object detection</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone 2: Backend as a Service -->
+                <div class="zone">
+                     <h2 class="zone-title">Backend (BaaS)</h2>
+                    <div id="supabase" class="component flex flex-col gap-4">
+                        <div class="component-title">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500"><path d="M4 11a7 7 0 0 1 7 7c0 2.29-1.04 4.5-2 6-1-.7-2-1-2-2-1 .5-2 1-2 2-1.33-1-2-2.67-2-4 0-3.87 3.13-7 7-7Z"/><path d="M10.5 6.5a7 7 0 0 0-7 7c0 1.5.5 3 1.5 4.5s2.5 3 4.5 3.5c1.45.3 2.5.5 3.5.5s2.05-.2 3.5-.5a10.8 10.8 0 0 0 4.5-3.5c1-1.5 1.5-3 1.5-4.5a7 7 0 0 0-7-7c-1.5 0-2.5.5-3.5 1.5s-2 2.5-2.5 4Z"/></svg>
+                            Supabase
+                        </div>
+                        <div class="component-body space-y-3">
+                            <div id="supabase-storage" class="bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+                                <h3 class="font-semibold text-emerald-800">Storage</h3>
+                                <p>Stores media files</p>
+                            </div>
+                             <div id="supabase-db" class="bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+                                <h3 class="font-semibold text-emerald-800">Postgres DB</h3>
+                                <p>Stores metadata & AI results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone 3: Cloud Platform -->
+                <div class="zone">
+                    <h2 class="zone-title">Cloud Platform</h2>
+                    <div class="space-y-8">
+                        <div id="google-cloud" class="component">
+                            <div class="component-title">
+                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                                Google Cloud
+                            </div>
+                            <div class="component-body">
+                                <div id="frontend-app" class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                                    <h3 class="font-semibold text-blue-800">Frontend Web App</h3>
+                                    <p>Hosted UI (e.g., Cloud Run)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="gemini-api" class="component">
+                            <div class="component-title">
+                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-500"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                                Gemini API
+                            </div>
+                             <div class="component-body">
+                                <div class="bg-purple-50 p-3 rounded-lg border border-purple-200">
+                                    <p>AI Summary & Edit Features</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Zone 4: User -->
+                <div class="zone">
+                    <h2 class="zone-title">User</h2>
+                    <div id="user" class="component">
+                        <div class="component-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            User
+                        </div>
+                        <div class="component-body">
+                            <p>Interacts with the web application via a browser.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <svg id="arrow-svg" class="arrow" width="100%" height="100%"></svg>
+            <div id="arrow-labels" class="arrow"></div>
+        </div>
+    </div>
+
+    <script>
+        function drawArrows() {
+            const container = document.getElementById('architecture-container');
+            const svg = document.getElementById('arrow-svg');
+            const labelsContainer = document.getElementById('arrow-labels');
+            
+            svg.innerHTML = '';
+            labelsContainer.innerHTML = '';
+            
+            const containerRect = container.getBoundingClientRect();
+
+            function getAbsPosition(elementId) {
+                const el = document.getElementById(elementId);
+                if (!el) return null;
+                const rect = el.getBoundingClientRect();
+                return {
+                    x: rect.left - containerRect.left,
+                    y: rect.top - containerRect.top,
+                    width: rect.width,
+                    height: rect.height,
+                };
+            }
+
+            function connect(startId, endId, label, options = {}) {
+                const startPos = getAbsPosition(startId);
+                const endPos = getAbsPosition(endId);
+
+                if (!startPos || !endPos) return;
+
+                const startX = startPos.x + startPos.width / 2;
+                const startY = startPos.y + startPos.height / 2;
+                const endX = endPos.x + endPos.width / 2;
+                const endY = endPos.y + endPos.height / 2;
+                
+                // Adjust points to be on the border of the elements
+                const from = { x: startPos.x, y: startPos.y, w: startPos.width, h: startPos.height };
+                const to = { x: endPos.x, y: endPos.y, w: endPos.width, h: endPos.height };
+
+                let p1 = {x: 0, y: 0}, p2 = {x: 0, y: 0};
+
+                // From right to left
+                if (from.x < to.x) {
+                    p1 = { x: from.x + from.w, y: from.y + from.h / 2 };
+                    p2 = { x: to.x, y: to.y + to.h / 2 };
+                } else { // From left to right
+                    p1 = { x: from.x, y: from.y + from.h / 2 };
+                    p2 = { x: to.x + to.w, y: to.y + to.h / 2 };
+                }
+                
+                // From bottom to top
+                if (from.y < to.y) {
+                     p1 = { x: from.x + from.w / 2, y: from.y + from.h };
+                     p2 = { x: to.x + to.w / 2, y: to.y };
+                } else { // From top to bottom
+                     p1 = { x: from.x + from.w / 2, y: from.y };
+                     p2 = { x: to.x + to.w / 2, y: to.y + to.h };
+                }
+
+                if (options.side === 'horizontal') {
+                    if (from.x < to.x) {
+                        p1 = { x: from.x + from.w, y: from.y + from.h / 2 + (options.yOffset1 || 0) };
+                        p2 = { x: to.x, y: to.y + to.h / 2 + (options.yOffset2 || 0) };
+                    } else {
+                        p1 = { x: from.x, y: from.y + from.h / 2 + (options.yOffset1 || 0) };
+                        p2 = { x: to.x + to.w, y: to.y + to.h / 2 + (options.yOffset2 || 0) };
+                    }
+                }
+                
+                 if (options.side === 'vertical') {
+                     if (from.y < to.y) {
+                         p1 = { x: from.x + from.w / 2 + (options.xOffset1 || 0), y: from.y + from.h };
+                         p2 = { x: to.x + to.w / 2 + (options.xOffset2 || 0), y: to.y };
+                    } else {
+                         p1 = { x: from.x + from.w / 2 + (options.xOffset1 || 0), y: from.y };
+                         p2 = { x: to.x + to.w / 2 + (options.xOffset2 || 0), y: to.y + to.h };
+                    }
+                }
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                let d = `M ${p1.x} ${p1.y} `;
+                if (options.curved) {
+                    const cx1 = p1.x + (p2.x - p1.x) * 0.5;
+                    const cy1 = p1.y;
+                    const cx2 = p1.x + (p2.x - p1.x) * 0.5;
+                    const cy2 = p2.y;
+                    d += `C ${cx1} ${cy1}, ${cx2} ${cy2}, ${p2.x} ${p2.y}`;
+                } else {
+                    d += `L ${p2.x} ${p2.y}`;
+                }
+
+                path.setAttribute('d', d);
+                path.setAttribute('stroke', '#64748b'); /* slate-500 */
+                path.setAttribute('stroke-width', '2');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('marker-end', 'url(#arrowhead)');
+                svg.appendChild(path);
+
+                const labelEl = document.createElement('div');
+                labelEl.className = 'arrow-label';
+                labelEl.innerText = label;
+                
+                const midX = p1.x + (p2.x - p1.x) / 2;
+                const midY = p1.y + (p2.y - p1.y) / 2;
+                
+                labelEl.style.left = `${midX + (options.labelXOffset || 0)}px`;
+                labelEl.style.top = `${midY + (options.labelYOffset || 0)}px`;
+                labelsContainer.appendChild(labelEl);
+            }
+
+            // Define arrowhead marker
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            marker.id = 'arrowhead';
+            marker.setAttribute('viewBox', '0 0 10 10');
+            marker.setAttribute('refX', '8');
+            marker.setAttribute('refY', '5');
+            marker.setAttribute('markerWidth', '6');
+            marker.setAttribute('markerHeight', '6');
+            marker.setAttribute('orient', 'auto-start-reverse');
+            const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            polygon.setAttribute('points', '0 0, 10 5, 0 10');
+            polygon.setAttribute('fill', '#64748b'); /* slate-500 */
+            marker.appendChild(polygon);
+            defs.appendChild(marker);
+            svg.appendChild(defs);
+
+            // Draw all connections
+            connect('pi-device', 'supabase', '1. Upload media & metadata', { side: 'horizontal', curved: true, yOffset1: -20, yOffset2: -20, labelYOffset: -30 });
+            connect('supabase', 'frontend-app', '2. Fetch data', { side: 'horizontal', curved: true, yOffset1: 20, yOffset2: 20, labelYOffset: 30 });
+            connect('frontend-app', 'user', '3. Display UI', { side: 'horizontal', curved: true, yOffset1: -20, yOffset2: -20, labelYOffset: -30, labelXOffset: -30 });
+            connect('user', 'frontend-app', '4. User interaction', { side: 'horizontal', curved: true, yOffset1: 20, yOffset2: 20, labelYOffset: 30 });
+            connect('frontend-app', 'gemini-api', '5. Request AI processing', { side: 'vertical', curved: false, labelXOffset: -40 });
+            connect('gemini-api', 'frontend-app', '6. Return results', { side: 'vertical', curved: false, xOffset1: 20, xOffset2: 20, labelXOffset: 60 });
+        }
+        
+        // Initial draw and redraw on resize
+        window.addEventListener('load', drawArrows);
+        window.addEventListener('resize', drawArrows);
+    </script>
+</body>
+</html>
+
+
+
